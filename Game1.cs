@@ -57,7 +57,7 @@ public class Game1 : Game
 
     protected override void Draw(GameTime gameTime)
     {
-        _renderer.Draw(_spriteBatch, Player.Sprite, Rock.Sprite, Trap.Sprite, _bg);
+        _renderer.Draw(_spriteBatch, Player.Sprite, Player.Sword, Rock.Sprite, Trap.Sprite, _bg);
         _hud.Draw(_spriteBatch, Player);
         base.Draw(gameTime);
     }

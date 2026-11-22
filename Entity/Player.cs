@@ -5,12 +5,13 @@ namespace Descent.Entity;
 
 public class Player : Entity
 {
-    
+    public Sword Sword { get; }
 
     public Player(Vector2 startPosition, Texture2D texture)
         : base(startPosition, maxHealth: 7, sprite: new Sprite(texture, new Rectangle(0, 128, 128, 128)))
     {
         Sprite.CenterOrigin();
+        Sword = new Sword(texture);
         AddFrames();
     }
 
@@ -35,9 +36,21 @@ public class Player : Entity
         Speed = 10;
         
         KeyboardState keyboardState = Keyboard.GetState();
+        MouseState mouseState = Mouse.GetState();
+        Sword.Update(gameTime, Sprite.Position, mouseState);
+        if (Sword.AttackStarted)
+        {
+            Sprite.Effects = Sword.AttackFacingLeft
+                ? SpriteEffects.None
+                : SpriteEffects.FlipHorizontally;
+        }
         
         // dodge roll
-        if (dodging)
+        if (Sword.IsAttacking || Sword.AttackMovement != Vector2.Zero)
+        {
+            Sprite.Position += Sword.AttackMovement;
+        }
+        else if (dodging)
         {
             Sprite.Position += lastDirection * 2.0f;
             if ((gameTime.TotalGameTime - dodgeRollStart) >= TimeSpan.FromSeconds(0.3))
@@ -104,7 +117,11 @@ public class Player : Entity
             }
         }
         
-        if (Sprite.Position == lastPosition)
+        if (Sword.IsAttacking)
+        {
+            Sprite.ChangeFrame("moving");
+        }
+        else if (Sprite.Position == lastPosition)
         {
             Sprite.ChangeFrame("idle");
         }
@@ -114,5 +131,6 @@ public class Player : Entity
         }
         previousKBState = keyboardState;
         lastPosition = Sprite.Position;
+        Sword.FollowPlayer(Sprite.Position);
     }
 }

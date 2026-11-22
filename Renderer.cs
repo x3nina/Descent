@@ -9,7 +9,7 @@ public class Renderer
         _graphicsDevice = graphicsDevice;
     }
 
-    public void Draw(SpriteBatch spriteBatch, Sprite playerSprite, Sprite rockSprite, Sprite trapSprite, Texture2D bg)
+    public void Draw(SpriteBatch spriteBatch, Sprite playerSprite, Entity.Sword sword, Sprite rockSprite, Sprite trapSprite, Texture2D bg)
     {
         _graphicsDevice.Clear(Color.Black);
         spriteBatch.Begin();
@@ -48,6 +48,21 @@ public class Renderer
             playerSprite.Scale,
             playerSprite.Effects,
             playerSprite.LayerDepth);
+
+        if (sword.IsVisible)
+        {
+            Sprite swordSprite = sword.Sprite;
+            spriteBatch.Draw(
+                swordSprite.Texture,
+                swordSprite.Position,
+                swordSprite.SourceRectangle,
+                swordSprite.Color,
+                swordSprite.Rotation,
+                swordSprite.Origin,
+                swordSprite.Scale,
+                swordSprite.Effects,
+                swordSprite.LayerDepth);
+        }
 
         
         spriteBatch.End();
