@@ -1,11 +1,19 @@
 namespace Descent;
 
-public sealed record TrapDefinition(Rectangle SourceRectangleUnactive, Rectangle SourceRectangleActive, int Damage);
+public sealed record TrapDefinition(
+    Rectangle SourceRectangleUnactive,
+    Rectangle SourceRectangleActive,
+    int Damage,
+    Rectangle CollisionBox);
 
 public static class TrapDefinitions
 {
     public static readonly TrapDefinition SpikeTrap =
-        new(new Rectangle(0, 0, 128, 128), new Rectangle(128, 0, 128, 128), Damage: 1);
+        new(
+            new Rectangle(0, 0, 128, 128),
+            new Rectangle(128, 0, 128, 128),
+            Damage: 1,
+            CollisionBox: new Rectangle(20, 0, 88, 108));
 }
 
 public class Trap
@@ -15,6 +23,7 @@ public class Trap
     public int Column { get; }
     public TrapDefinition Definition { get; }
     public int Damage => Definition.Damage;
+    public Rectangle CollisionBox => Definition.CollisionBox;
     public bool IsActive { get; set; } = false;
 
     public Trap(int row, int column, Texture2D texture, TrapDefinition definition)

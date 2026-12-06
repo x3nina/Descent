@@ -8,14 +8,22 @@ public abstract class Entity
     public bool IsAlive => Health > 0;
 
     public Sprite Sprite { get; }
+    public Rectangle CollisionBox { get; protected set; }
+    public Rectangle Hitbox { get; protected set; }
 
-    protected Entity(Vector2 startPosition, int maxHealth, Sprite sprite)
+    protected Entity(
+        Vector2 startPosition,
+        int maxHealth,
+        Sprite sprite,
+        Rectangle? collisionBox = null,
+        Rectangle? hitbox = null)
     {
         Sprite = sprite;
         Sprite.Position = startPosition;
         MaxHealth = maxHealth;
         Health = maxHealth;
-
+        CollisionBox = collisionBox ?? new Rectangle(0, 0, sprite.SourceRectangle.Width, sprite.SourceRectangle.Height);
+        Hitbox = hitbox ?? CollisionBox;
     }
 
     public void TakeDamage(int amount)

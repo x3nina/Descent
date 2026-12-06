@@ -47,7 +47,6 @@ public class Game1 : Game
         Trap = new Trap(5, 6, _mockup, TrapDefinitions.SpikeTrap);
         _hud = new HUD(_mockup);
 
-        // TODO: use this.Content to load your game content here
     }
 
     protected override void Update(GameTime gameTime)
@@ -63,6 +62,7 @@ public class Game1 : Game
         _room.Constrain(Player.Sprite);
         Player.Sword.FollowPlayer(Player.Sprite.Position);
         Trap.Update(gameTime);
+        _physicsEngine.CheckTrapCollision(Player, Trap);
 
         if (mouseInputAllowed &&
             mouseState.RightButton == ButtonState.Pressed &&

@@ -8,7 +8,11 @@ public class Player : Entity
     public Sword Sword { get; }
 
     public Player(Vector2 startPosition, Texture2D texture)
-        : base(startPosition, maxHealth: 7, sprite: new Sprite(texture, new Rectangle(0, 128, 128, 128)))
+        : base(
+            startPosition,
+            maxHealth: 8,
+            sprite: new Sprite(texture, new Rectangle(0, 128, 128, 128)),
+            hitbox: new Rectangle(35, 20, 58, 68))
     {
         Sprite.CenterOrigin();
         Sword = new Sword(texture);

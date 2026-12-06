@@ -3,8 +3,22 @@ namespace Descent;
 public class PhysicsEngine
 {
     private readonly List<Entity.Bullet> bullets = new();
+    private bool playerOverlappingActiveTrap;
 
     public IReadOnlyList<Entity.Bullet> Bullets => bullets;
+
+    public void CheckTrapCollision(Entity.Player player, Trap trap)
+    {
+        bool overlappingActiveTrap = trap.IsActive &&
+            GetBounds(player.Sprite, player.Hitbox).Intersects(GetBounds(trap.Sprite, trap.CollisionBox));
+
+        if (overlappingActiveTrap && !playerOverlappingActiveTrap)
+        {
+            trap.Trigger(player);
+        }
+
+        playerOverlappingActiveTrap = overlappingActiveTrap;
+    }
 
     public void Shoot(Texture2D texture, Vector2 startPosition, Vector2 targetPosition)
     {
@@ -33,5 +47,15 @@ public class PhysicsEngine
                 bullets.RemoveAt(i);
             }
         }
+    }
+
+    private static Rectangle GetBounds(Sprite sprite, Rectangle localBounds)
+    {
+        int left = (int)MathF.Floor(sprite.Position.X + (localBounds.X - sprite.Origin.X) * sprite.Scale.X);
+        int top = (int)MathF.Floor(sprite.Position.Y + (localBounds.Y - sprite.Origin.Y) * sprite.Scale.Y);
+        int width = (int)MathF.Ceiling(localBounds.Width * sprite.Scale.X);
+        int height = (int)MathF.Ceiling(localBounds.Height * sprite.Scale.Y);
+
+        return new Rectangle(left, top, width, height);
     }
 }
