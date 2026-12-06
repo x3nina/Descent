@@ -9,7 +9,7 @@ public class Renderer
         _graphicsDevice = graphicsDevice;
     }
 
-    public void Draw(SpriteBatch spriteBatch, Sprite playerSprite, Entity.Sword sword, Sprite rockSprite, Sprite trapSprite, Texture2D bg)
+    public void Draw(SpriteBatch spriteBatch, Sprite playerSprite, Entity.Sword sword, Sprite rockSprite, Sprite trapSprite, Texture2D bg, IEnumerable<Entity.Bullet> bullets)
     {
         _graphicsDevice.Clear(Color.Black);
         spriteBatch.Begin();
@@ -64,7 +64,21 @@ public class Renderer
                 swordSprite.LayerDepth);
         }
 
-        
+        foreach (Entity.Bullet bullet in bullets)
+        {
+            Sprite bulletSprite = bullet.Sprite;
+            spriteBatch.Draw(
+                bulletSprite.Texture,
+                bulletSprite.Position,
+                bulletSprite.SourceRectangle,
+                bulletSprite.Color,
+                bulletSprite.Rotation,
+                bulletSprite.Origin,
+                bulletSprite.Scale,
+                bulletSprite.Effects,
+                bulletSprite.LayerDepth);
+        }
+
         spriteBatch.End();
     }
 }

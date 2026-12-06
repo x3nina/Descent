@@ -33,11 +33,16 @@ public class Player : Entity
 
     public override void Update(GameTime gameTime)
     {
-        Speed = 10;
+        Update(gameTime, Mouse.GetState(), allowMouseInput: true);
+    }
+
+    public void Update(GameTime gameTime, MouseState mouseState, bool allowMouseInput)
+    {
+        Speed = 600;
+        float deltaSeconds = (float)gameTime.ElapsedGameTime.TotalSeconds; // not forced 60fps
         
         KeyboardState keyboardState = Keyboard.GetState();
-        MouseState mouseState = Mouse.GetState();
-        Sword.Update(gameTime, Sprite.Position, mouseState);
+        Sword.Update(gameTime, Sprite.Position, mouseState, allowMouseInput);
         if (Sword.AttackStarted)
         {
             Sprite.Effects = Sword.AttackFacingLeft
@@ -52,7 +57,7 @@ public class Player : Entity
         }
         else if (dodging)
         {
-            Sprite.Position += lastDirection * 2.0f;
+            Sprite.Position += lastDirection * (2.0f * deltaSeconds);
             if ((gameTime.TotalGameTime - dodgeRollStart) >= TimeSpan.FromSeconds(0.3))
             {
                 dodging = false;
@@ -64,7 +69,7 @@ public class Player : Entity
             {
                 Sprite.ChangeFrame("dodging");
                 dodgeRollStart = gameTime.TotalGameTime;
-                Sprite.Position += lastDirection * 1.5f;
+                Sprite.Position += lastDirection * (1.5f * deltaSeconds);
                 dodging = true;
             }
 
@@ -72,47 +77,47 @@ public class Player : Entity
             if(keyboardState.IsKeyDown(Keys.W) && keyboardState.IsKeyDown(Keys.D) && keyboardState.IsKeyUp(Keys.S) && keyboardState.IsKeyUp(Keys.A))
             {
                 lastDirection = new Vector2(Speed * diagonal, -Speed * diagonal);
-                Sprite.Position += lastDirection;
+                Sprite.Position += lastDirection * deltaSeconds;
                 Sprite.Effects = SpriteEffects.FlipHorizontally;
             }
             else if(keyboardState.IsKeyDown(Keys.W) && keyboardState.IsKeyDown(Keys.A) && keyboardState.IsKeyUp(Keys.S) && keyboardState.IsKeyUp(Keys.D))
             {
                 lastDirection = new Vector2(-Speed * diagonal, -Speed * diagonal);
-                Sprite.Position += lastDirection;
+                Sprite.Position += lastDirection * deltaSeconds;
                 Sprite.Effects = SpriteEffects.None;
             }
             else if(keyboardState.IsKeyDown(Keys.S) && keyboardState.IsKeyDown(Keys.D) && keyboardState.IsKeyUp(Keys.W) && keyboardState.IsKeyUp(Keys.A))
             {
                 lastDirection = new Vector2(Speed * diagonal, Speed * diagonal);
-                Sprite.Position += lastDirection;
+                Sprite.Position += lastDirection * deltaSeconds;
                 Sprite.Effects = SpriteEffects.FlipHorizontally;
             }
             else if(keyboardState.IsKeyDown(Keys.S) && keyboardState.IsKeyDown(Keys.A) && keyboardState.IsKeyUp(Keys.W) && keyboardState.IsKeyUp(Keys.D))
             {
                 lastDirection = new Vector2(-Speed * diagonal, Speed * diagonal);
-                Sprite.Position += lastDirection;
+                Sprite.Position += lastDirection * deltaSeconds;
                 Sprite.Effects = SpriteEffects.None;
             }
             else if(keyboardState.IsKeyDown(Keys.W) && keyboardState.IsKeyUp(Keys.S))
             {
                 lastDirection = new Vector2(0, -Speed);
-                Sprite.Position += lastDirection;
+                Sprite.Position += lastDirection * deltaSeconds;
             }
             else if(keyboardState.IsKeyDown(Keys.S) && keyboardState.IsKeyUp(Keys.W))
             {
                 lastDirection = new Vector2(0, Speed);
-                Sprite.Position += lastDirection;
+                Sprite.Position += lastDirection * deltaSeconds;
             }
             else if(keyboardState.IsKeyDown(Keys.D) && keyboardState.IsKeyUp(Keys.A))
             {
                 lastDirection = new Vector2(Speed, 0);
-                Sprite.Position += lastDirection;
+                Sprite.Position += lastDirection * deltaSeconds;
                 Sprite.Effects = SpriteEffects.FlipHorizontally;
             }
             else if(keyboardState.IsKeyDown(Keys.A) && keyboardState.IsKeyUp(Keys.D))
             {
                 lastDirection = new Vector2(-Speed, 0);
-                Sprite.Position += lastDirection;
+                Sprite.Position += lastDirection * deltaSeconds;
                 Sprite.Effects = SpriteEffects.None;
             }
         }

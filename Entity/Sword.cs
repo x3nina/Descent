@@ -37,12 +37,13 @@ public class Sword
         };
     }
 
-    public void Update(GameTime gameTime, Vector2 playerPosition, MouseState mouseState)
+    public void Update(GameTime gameTime, Vector2 playerPosition, MouseState mouseState, bool allowMouseInput)
     {
         Sprite.Position = playerPosition;
         AttackMovement = Vector2.Zero;
         AttackStarted = false;
-        bool clickStarted = mouseState.LeftButton == ButtonState.Pressed &&
+        bool clickStarted = allowMouseInput &&
+            mouseState.LeftButton == ButtonState.Pressed &&
             previousMouseState.LeftButton == ButtonState.Released;
 
         if (phase == SwingPhase.Idle)
